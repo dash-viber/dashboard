@@ -4,7 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>NoMa · Red Line + MARC</title>
+<meta name="theme-color" content="#000">
+<title>NoMa Arrivals</title>
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
 <style>
 *{box-sizing:border-box}html{background:#000;color:#f5f5f5;color-scheme:dark}body{margin:0;min-height:100dvh;font:16px/1.4 system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}button,input{font:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible,input:focus-visible{outline:2px solid #ddd;outline-offset:4px}#gear{position:fixed;left:10px;top:10px;z-index:1;display:grid;place-items:center;width:40px;height:40px;border:0;background:transparent;color:#666;border-radius:8px}#gear:hover,#gear:focus-visible{color:#fff}main{width:min(100%,850px);margin:auto;padding:clamp(70px,13vh,150px) 24px 48px}.boards{display:grid;grid-template-columns:1fr 1fr;gap:clamp(35px,7vw,80px)}h1{font-size:clamp(27px,4.5vw,39px);line-height:1.1;letter-spacing:-.045em;margin:0 0 25px;font-weight:650}.train{display:grid;grid-template-columns:minmax(90px,1fr) auto minmax(84px,1fr);align-items:baseline;gap:12px;min-height:68px;border-bottom:1px solid #202020;padding:12px 0}.train:last-child{border-bottom:0}.time{font-size:clamp(28px,5vw,40px);font-weight:600;letter-spacing:-.055em;font-variant-numeric:tabular-nums;white-space:nowrap;line-height:1}.time small{font-size:14px;color:#858585;letter-spacing:0;font-weight:400;margin-left:4px}.cars{color:#aaa;font-size:14px;white-space:nowrap;text-align:right}#status{margin:30px 0 0;color:#777;font-size:12px;min-height:18px}#status.error{color:#e18b83}#status button{padding:0;border:0;background:transparent;color:inherit;text-decoration:underline}dialog{width:min(420px,calc(100% - 32px));border:1px solid #333;background:#101010;color:#eee;border-radius:12px;padding:24px}dialog::backdrop{background:#000b}dialog h2{font-size:20px;margin:0 0 20px}dialog label{display:block;font-size:14px;margin-bottom:7px}dialog input{width:100%;padding:12px;background:#000;border:1px solid #444;border-radius:6px;color:#fff}dialog p{color:#aaa;font-size:13px}dialog a{color:#ddd}dialog .actions{display:flex;gap:10px;justify-content:flex-end;margin-top:22px}.actions button{border:1px solid #444;background:#151515;color:#ddd;padding:9px 14px;border-radius:6px}.actions .save{background:#eee;color:#000;border-color:#eee}#saveError{color:#e18b83}.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}@media(max-width:640px){main{padding:76px 24px 32px;max-width:450px}.boards{grid-template-columns:1fr;gap:39px}h1{margin-bottom:15px}.train{min-height:58px}.time{font-size:35px}}@media(max-width:340px){main{padding-inline:16px}.train{gap:8px;grid-template-columns:1fr auto auto}}
 
@@ -15,7 +18,7 @@
 #storageNote[hidden]{display:none}
 dialog{max-height:calc(100dvh - 24px);overflow-y:auto;overscroll-behavior:contain}
 @media (orientation:landscape) and (max-height:600px){
- main{width:100%;max-width:1000px;padding: max(42px,calc(env(safe-area-inset-top) + 35px)) max(18px,calc(env(safe-area-inset-right) + 8px)) max(8px,env(safe-area-inset-bottom)) max(18px,calc(env(safe-area-inset-left) + 8px))}
+ main{width:100%;max-width:1000px;min-height:100dvh;display:flex;flex-direction:column;padding:max(22px,calc(env(safe-area-inset-top) + 18px)) max(18px,calc(env(safe-area-inset-right) + 8px)) max(22px,calc(env(safe-area-inset-bottom) + 18px)) max(18px,calc(env(safe-area-inset-left) + 8px))}
  .boards{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(16px,4vw,50px)}
  h1{font-size:clamp(22px,3.7vw,34px);margin:0 0 7px}
  .train{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);min-height:0;padding:7px 0;gap:clamp(5px,1vw,12px);align-items:center}
@@ -37,34 +40,14 @@ h1{font-size:clamp(23px,3.6vw,34px);font-weight:550;color:#d5d5d5;margin-bottom:
 .cars,.short{font-size:11px;font-weight:400;white-space:normal;color:#777}.short{color:#aaa;max-width:110px}
 #status:empty{display:none}#status{font-size:11px;margin-top:12px}#diagnostics{font-size:12px;color:#aaa;margin-top:10px}#diagnostics pre{font:11px/1.4 monospace;white-space:pre-wrap;overflow-wrap:anywhere;max-height:180px;overflow:auto;color:#bbb}#diagnostics button{font-size:12px}
 @media(max-width:640px) and (orientation:portrait){main{padding-top:62px}.boards{gap:28px}.train{min-height:66px}.time{font-size:54px}.time.word{font-size:43px}}
-@media(orientation:landscape) and (max-height:600px){main{padding-top:max(36px,calc(env(safe-area-inset-top) + 28px));padding-bottom:max(5px,env(safe-area-inset-bottom))}.boards{gap:clamp(18px,5vw,50px)}h1{font-size:clamp(20px,3.2vw,28px);margin-bottom:5px}.train{grid-template-columns:minmax(0,1fr) auto;min-height:0;padding:4px 0;gap:5px}.time{font-size:clamp(36px,15vh,66px)}.time.word{font-size:clamp(30px,12vh,54px)}.time small{font-size:11px;margin-left:3px}.cars,.short{font-size:10px}.meta{gap:2px}#status{margin-top:5px}}
+@media(orientation:landscape) and (max-height:600px){#wrap{margin:auto}.boards{gap:clamp(18px,5vw,50px)}h1{font-size:clamp(20px,3.2vw,28px);margin-bottom:5px}.train{grid-template-columns:minmax(0,1fr) auto;min-height:0;padding:4px 0;gap:5px}.time{font-size:clamp(36px,15vh,66px)}.time.word{font-size:clamp(30px,12vh,54px)}.time small{font-size:11px;margin-left:3px}.cars,.short{font-size:10px}.meta{gap:2px}#status{margin-top:5px}}
 @media(orientation:landscape) and (max-height:310px){.time{font-size:36px}.time.word{font-size:30px}.train{padding:2px 0}h1{font-size:20px}}
-
-/* A compact secondary strip, only when a Camden commute train is approaching. */
-#marc[hidden]{display:none!important}
-#marc{margin-top:24px;border-top:1px solid #252525;padding-top:13px;display:flex;align-items:center;gap:24px}
-#marc h2{font-size:15px;font-weight:550;line-height:1.15;color:#aaa;margin:0;white-space:nowrap}
-#marc h2 small{display:block;font-size:10px;color:#777;font-weight:400;margin-top:4px}
-#marcTimes{display:flex;flex:1;flex-wrap:wrap;align-items:center;gap:12px 22px}
-.marcDeparture{display:flex;align-items:baseline;gap:5px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.marcClock{font-size:22px;font-weight:600;letter-spacing:-.035em;color:#ddd}
-.marcClock small{font-size:10px;font-weight:400;color:#888;margin-left:3px}
-.marcMinutes{font-size:11px;color:#999}
-#marcInfo a{color:#bbb}
-@media(max-width:640px) and (orientation:portrait){#marc{gap:14px;align-items:flex-start}#marcTimes{gap:5px 16px}.marcClock{font-size:19px}}
-@media(orientation:landscape) and (max-height:600px){
- main:has(#marc:not([hidden])){padding-top:max(32px,calc(env(safe-area-inset-top) + 26px))}
- main:has(#marc:not([hidden])) .time{font-size:clamp(32px,13vh,57px)}
- main:has(#marc:not([hidden])) .time.word{font-size:clamp(28px,10.8vh,48px)}
- #marc{margin-top:7px;padding-top:6px;gap:14px}#marc h2{font-size:12px}#marc h2 small{font-size:9px;margin-top:2px}#marcTimes{gap:4px 13px}.marcClock{font-size:17px}.marcMinutes{font-size:10px}
-}
-@media(orientation:landscape) and (max-height:330px){main:has(#marc:not([hidden])) .time{font-size:clamp(29px,12vh,38px)}main:has(#marc:not([hidden])) .time.word{font-size:29px}main:has(#marc:not([hidden])) .train{padding:2px 0}#marc{margin-top:4px;padding-top:4px}}
 </style>
 </head>
 <body>
 <button id="gear" aria-label="Settings" title="Settings"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 8.5a3.5 3.5 0 1 0 0 7 3.5 3.5 0 0 0 0-7Z"/><path d="m10 3-.5 2.2-1.6.9-2.2-.7-2 3.5 1.7 1.6v1.9L3.7 14l2 3.5 2.2-.7 1.6.9.5 2.3h4l.5-2.3 1.6-.9 2.2.7 2-3.5-1.7-1.6v-1.9l1.7-1.6-2-3.5-2.2.7-1.6-.9L14 3Z"/></svg></button>
-<main><div class="boards"><section aria-labelledby="gtitle"><h1 id="gtitle">Glenmont</h1><div id="glenmont"></div></section><section aria-labelledby="stitle"><h1 id="stitle">Shady Grove</h1><div id="shady"></div></section></div><section id="marc" aria-labelledby="marcTitle" hidden><h2 id="marcTitle"><span id="marcDirection">MARC · Camden</span><small id="marcSubtitle">Union Station · scheduled</small></h2><div id="marcTimes"></div></section><div id="status" role="status"></div><div id="storageNote" role="status" hidden></div></main>
-<dialog id="settings"><form id="settingsForm"><h2>Settings</h2><label for="key">WMATA API key</label><input id="key" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Paste your API key"><p>Remembered on this browser using local storage and a long-lived cookie. If storage is blocked, the key still works until you reload. No proxy is used. <a href="https://developer.wmata.com/" target="_blank" rel="noopener noreferrer">Get a key.</a></p><p>Arrivals update every 30 seconds.</p><p id="marcInfo">MARC: scheduled morning departures from Washington Union Station to Baltimore Camden, and evening arrivals at Washington Union Station from Camden, only within 3 hours. Timetable effective Sep 28, 2026; holiday calendar verified through Jan 3, 2027. <a href="https://www.mta.maryland.gov/schedule/marc-camden" target="_blank" rel="noopener noreferrer">Timetable</a> · <a href="https://www.mta.maryland.gov/service-alerts" target="_blank" rel="noopener noreferrer">Service alerts</a>.</p><details id="diagnostics"><summary>Data diagnostics</summary><pre id="diagText">No requests yet.</pre><button type="button" id="copyDiag">Copy diagnostics</button></details><p id="saveError" role="alert" hidden></p><div class="actions"><button type="button" id="forget">Clear key</button><button type="button" id="close">Cancel</button><button class="save" type="submit">Save</button></div></form></dialog>
+<main><div id="wrap"><div class="boards"><section aria-labelledby="gtitle"><h1 id="gtitle">Glenmont</h1><div id="glenmont"></div></section><section aria-labelledby="stitle"><h1 id="stitle">Shady Grove</h1><div id="shady"></div></section></div><div id="status" role="status"></div><div id="storageNote" role="status" hidden></div></div></main>
+<dialog id="settings"><form id="settingsForm"><h2>Settings</h2><label for="key">WMATA API key</label><input id="key" type="password" autocomplete="off" spellcheck="false" autocapitalize="off" placeholder="Paste your API key"><p>Remembered on this browser using local storage and a long-lived cookie. If storage is blocked, the key still works until you reload. No proxy is used. <a href="https://developer.wmata.com/" target="_blank" rel="noopener noreferrer">Get a key.</a></p><p>Arrivals update every 30 seconds.</p><details id="diagnostics"><summary>Data diagnostics</summary><pre id="diagText">No requests yet.</pre><button type="button" id="copyDiag">Copy diagnostics</button></details><p id="saveError" role="alert" hidden></p><div class="actions"><button type="button" id="forget">Clear key</button><button type="button" id="close">Cancel</button><button class="save" type="submit">Save</button></div></form></dialog>
 <script>
 'use strict';
 const BASE='https://api.wmata.com', PRED='/StationPrediction.svc/json/GetPrediction/B35';
@@ -101,40 +84,5 @@ function setKey(next){debug={predictions:'Not requested'};updateDebug();const pe
 $('copyDiag').onclick=async()=>{try{await navigator.clipboard.writeText(JSON.stringify(debug,null,2));$('copyDiag').textContent='Copied'}catch{$('copyDiag').textContent='Select and copy the text above'}};$('gear').onclick=openSettings;$('close').onclick=()=>$('settings').close();$('forget').onclick=()=>setKey('');$('settingsForm').onsubmit=e=>{e.preventDefault();const value=$('key').value.trim();if(!value){$('saveError').textContent='Enter a key, or choose Clear key.';$('saveError').hidden=false;return}setKey(value)};
 document.addEventListener('visibilitychange',()=>{if(document.hidden){clearTimeout(timer)}else if(key){if(lastSuccess&&Date.now()-lastSuccess>90000){render();status('Updating…')}refresh()}});
 render();if(key){status('Connecting…');refresh()}else status('Add your WMATA API key.',false,'settings');
-
-// Official MTA Camden timetable effective 2026-09-28.
-// Morning departures and evening arrivals at Washington Union Station only.
-// Through trains 830/831 bypass Union Station; 855 starts at Dorsey, not Camden.
-// Times and reduced-service flags: https://www.mta.maryland.gov/schedule/timetable/marc-camden
-const MARC_WINDOW_MINUTES=180;
-const MARC_VALID_FROM='2026-09-28', MARC_VALID_THROUGH='2027-01-03';
-const MARC_SCHEDULE=[['840',6,32,false,'departure'],['844',7,15,false,'departure'],['846',8,0,true,'departure'],['853',16,50,false,'arrival'],['857',18,28,true,'arrival'],['859',19,23,false,'arrival']];
-const MARC_NO_SERVICE=new Set(['2026-11-26','2026-11-27','2026-12-25','2027-01-01']);
-const MARC_REDUCED=new Set(['2026-12-24','2026-12-31']);
-const marcZone=new Intl.DateTimeFormat('en-CA',{timeZone:'America/New_York',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
-function marcParts(t){return Object.fromEntries(marcZone.formatToParts(t).filter(p=>p.type!=='literal').map(p=>[p.type,Number(p.value)]))}
-function marcDateKey(y,m,d){return `${y}-${String(m).padStart(2,'0')}-${String(d).padStart(2,'0')}`}
-function marcEpoch(y,m,d,h,min){const wanted=Date.UTC(y,m-1,d,h,min);let t=wanted;for(let i=0;i<3;i++){const p=marcParts(t);t+=wanted-Date.UTC(p.year,p.month-1,p.day,p.hour,p.minute,p.second)}return t}
-function upcomingMarc(now=Date.now()){
- const p=marcParts(now), out=[];
- for(let offset=0;offset<=1;offset++){
-  const date=new Date(Date.UTC(p.year,p.month-1,p.day+offset)), y=date.getUTCFullYear(),m=date.getUTCMonth()+1,d=date.getUTCDate(),day=date.getUTCDay(),k=marcDateKey(y,m,d);
-  if(k<MARC_VALID_FROM||k>MARC_VALID_THROUGH||day===0||day===6||MARC_NO_SERVICE.has(k))continue;
-  for(const [train,h,min,reduced,direction] of MARC_SCHEDULE){
-   if(MARC_REDUCED.has(k)&&!reduced)continue;
-   const time=marcEpoch(y,m,d,h,min),diff=time-now;
-   if(diff>=0&&diff<=MARC_WINDOW_MINUTES*60000)out.push({train,h,min,direction,time,minutes:Math.ceil(diff/60000)});
-  }
- }
- return out.sort((a,b)=>a.time-b.time);
-}
-function renderMarc(now=Date.now()){
- const upcoming=upcomingMarc(now), root=$('marcTimes');$('marc').hidden=!upcoming.length;root.replaceChildren();
- if(upcoming.length){const arriving=upcoming[0].direction==='arrival';$('marcDirection').textContent=arriving?'MARC · From Camden':'MARC · To Camden';$('marcSubtitle').textContent=arriving?'Union Station arrivals · scheduled':'Union Station departures · scheduled';}
- const p=marcParts(now);if(marcDateKey(p.year,p.month,p.day)>MARC_VALID_THROUGH){const info=$('marcInfo');if(!info.dataset.expired){info.dataset.expired='1';info.prepend('MARC timetable needs updating; trains hidden. ')}}
- for(const t of upcoming){const row=document.createElement('span');row.className='marcDeparture';row.title='Scheduled MARC train '+t.train+(t.direction==='arrival'?' from Baltimore Camden arriving at Union Station':' departing Union Station to Baltimore Camden');const clock=document.createElement('span');clock.className='marcClock';clock.textContent=(t.h%12||12)+':'+String(t.min).padStart(2,'0');const suffix=document.createElement('small');suffix.textContent=t.h<12?'AM':'PM';clock.append(suffix);const remaining=document.createElement('span');remaining.className='marcMinutes';remaining.textContent=t.minutes===0?'now':t.minutes+'m';row.append(clock,remaining);root.append(row)}
-}
-renderMarc();setInterval(()=>{if(!document.hidden)renderMarc()},15000);
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)renderMarc()});
 </script>
 </body></html>
